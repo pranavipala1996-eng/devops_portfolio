@@ -6,7 +6,7 @@ ShopFast has 4 developers and 2 operations engineers. Every two weeks, a develop
 
 ## 2. Current Process (As-Is)
 
-![Current process drawn in Excalidraw](diagrams/current-process.png)
+![Current process](current-process.png)
 
 ### Problems
 
@@ -19,7 +19,7 @@ ShopFast has 4 developers and 2 operations engineers. Every two weeks, a develop
 
 ## 3. Proposed Process (To-Be)
 
-![Proposed process drawn in Excalidraw](diagrams/proposed-process.png)
+![Proposed process](proposed-process.png)
 
 Developers push code to GitHub and use pull requests for code review. GitHub Actions automates build and testing. After successful tests, a Docker image is built and stored in a container registry. Kubernetes deploys the image, and Prometheus and Grafana help monitor the application.
 
