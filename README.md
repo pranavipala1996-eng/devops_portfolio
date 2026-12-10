@@ -1,9 +1,11 @@
 # ShopFast – DevOps CI/CD Transformation
 
-![Project](https://img.shields.io/badge/Project-DevOps-blue)
-![Status](https://img.shields.io/badge/Status-Architecture%20Design-orange)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-green)
-![Platform](https://img.shields.io/badge/Platform-Kubernetes-blue)
+<p>
+  <img src="https://img.shields.io/badge/Project-DevOps-blue" alt="Project: DevOps" />
+  <img src="https://img.shields.io/badge/Status-Architecture%20Design-orange" alt="Status: Architecture Design" />
+  <img src="https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-green" alt="CI/CD: GitHub Actions" />
+  <img src="https://img.shields.io/badge/Platform-Kubernetes-blue" alt="Platform: Kubernetes" />
+</p>
 
 ## 1. Project overview
 
