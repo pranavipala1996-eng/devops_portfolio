@@ -29,13 +29,15 @@ Assumptions: all production attempts count; elapsed calendar hours include weeke
 
 Source: [Project 1 README](../README.md).
 
-| Metric | Actual | Target | Status |
-|---|---|---|---|
-| Deployment frequency | 0.8/day | 1/day | Miss |
-| Median lead time | 20.5 h | <24 h | Pass |
-| Mean lead time | 24.75 h | <24 h | Miss |
-| Change failure rate | 25% | <15% | Miss |
-| Recovery time | 80 min | <60 min | Miss |
+| Metric | Actual | Target | Status | Reason |
+|---|---|---|---|---|
+| Deployment frequency | 0.8/day | 1/day | Miss | Only 8 deployments in 10 working days; below the target rate. |
+| Median lead time | 20.5 h | <24 h | Pass | Typical lead time is below 24 hours. |
+| Mean lead time | 24.75 h | <24 h | Miss | The 73-hour weekend deployment raises the average above the target. |
+| Change failure rate | 25% | <15% | Miss | 2 of 8 deployments failed, exceeding the acceptable failure rate. |
+| Recovery time | 80 min | <60 min | Miss | Average recovery exceeds the target by 20 minutes. |
+
+**Status meaning:** Pass means the metric meets the Project 1 target; Miss means it does not. A missed target indicates a pipeline improvement opportunity, not a failed assignment.
 
 Multiple metrics miss the targets. The lead-time target does not specify mean or median, so both are compared. Deployment rework rate cannot be inferred from this log.
 
