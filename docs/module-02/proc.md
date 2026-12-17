@@ -83,18 +83,28 @@ lrwx------ 1 ubuntu ubuntu 64 Dec 17 09:14 255 -> /dev/pts/1
 ```
 Answer: four descriptors, 0 (stdin), 1 (stdout), 2 (stderr), 255 (Bash internal descriptor), all pointing to /dev/pts/1.
 
-## 6. PID 1 command line
-Correct commands:
+## 6. PID 1 command line — Verified
+
+Initial incorrect command:
 ```bash
-cat /proc/1/cmdline
+tr '\0' ' ' < /proc/1/cmdline/1/cmdline
+```
+Actual error:
+```text
+-bash: /proc/1/cmdline/1/cmdline: Not a directory
+```
+Root cause: /proc/1/cmdline is a virtual file, not a directory; the duplicated path is invalid.
+
+Corrected commands:
+```bash
 tr '\0' ' ' < /proc/1/cmdline
 echo
 ```
-Reported output:
+Actual output:
 ```text
 /sbin/init
 ```
-Answer: /sbin/init, consistent with A2.1 systemd observation. The cmdline file uses NUL separators; tr replaces them with spaces. The supplied transcript contains a duplicated path (/proc/1/cmdline/1/cmdline), which would not work as written. Corrected command above is recommended for re-verification; reported output is not claimed as independently verified.
+Answer: /sbin/init, consistent with A2.1 systemd observation. The cmdline file uses NUL separators; tr replaces them with spaces.
 
 ## Status
-Q1–Q5 verified from learner-supplied execution evidence. Q6 answer reported and consistent with A2.1; corrected /proc command execution pending confirmation. No invented machine results.
+All six questions verified from learner-supplied EC2 execution evidence. All information sources were under /proc. No invented machine results.
