@@ -118,3 +118,22 @@ Mean recovery time: 80.00 minutes
 ## Practical evidence and status
 
 Calculation exercise completed. EC2 execution pending. Run the commands above and append the actual output from dora-output.txt to this document after verifying it. This is a log-based simulation, not a live production measurement.
+
+## A1.4 — Classify six pipelines
+
+Day 2 | 20 minutes | Deliverable: docs/dora.md
+
+Classify each pipeline and give one sentence of reasoning.
+
+| No. | Scenario | Answer | Reason |
+|---|---|---|---|
+| 1 | Every push builds and runs unit tests; releases are copied from a developer's laptop. | CI only | Every push automatically builds and runs unit tests, but deployment is performed manually from a developer's laptop. |
+| 2 | Every merge to main deploys to staging; a release manager approves production. | Continuous Delivery | Deployment to staging is automated, but production deployment requires manual approval. |
+| 3 | Every merge to main that passes tests goes straight to production behind feature flags. | Continuous Deployment | Every change that passes tests is automatically deployed to production without manual approval. |
+| 4 | A build of main runs every night at 2 a.m. | Not really CI | Running a nightly build alone does not provide continuous feedback on code changes. |
+| 5 | Developers work on six-week feature branches; CI runs on each branch. | Not really CI | Six-week feature branches prevent frequent integration into main, even though branch builds are automated. |
+| 6 | A mobile pipeline builds, signs and uploads the app to store review; the product manager presses Release. | Continuous Delivery | Building, signing and uploading are automated, but final release requires a manual decision. |
+
+Assumptions: classification is based on the stated practices; delivery pipelines are assumed to have adequate validation. Feature flags separate deployment from feature exposure.
+
+Status: completed theoretical exercise; no EC2 execution required.
