@@ -24,7 +24,13 @@ Method 1: `ps -p "$pid" -o pid,comm,nlwp`
 PID COMMAND NLWP
 916 dockerd 9
 ```
-NLWP reports nine threads. Method 2 pending: `grep '^Threads:' /proc/916/status`.
+NLWP reports nine threads.
+
+Method 2: `grep '^Threads:' /proc/916/status`
+```text
+Threads:        9
+```
+Both methods report 9 threads for dockerd (PID 916). NLWP and the kernel's Threads field agree. Verified.
 
 ## 4. Process states and signals
 Commands:
@@ -92,4 +98,4 @@ PID PPID STAT CMD
 Child exited without parent collecting its exit status. Z state verified. Test parent terminated; subsequent zombie reaping not independently checked.
 
 ## Status
-Questions 1, 2, 4, 5 and 6 have practical evidence supplied by learner. Question 3 method 2 pending. No fabricated machine results.
+All six questions have practical evidence supplied by learner. Both Docker thread-count methods verified. Question 5 uses batch memory sorting; interactive M key not independently evidenced. Zombie reaping after cleanup not independently checked. No fabricated machine results.
