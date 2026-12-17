@@ -1,0 +1,3 @@
+PENDING VERIFICATION
+No lab commands have been executed on the learner's machine yet.
+Run bash verify.sh after installation and re-login to replace this placeholder with actual command output.
