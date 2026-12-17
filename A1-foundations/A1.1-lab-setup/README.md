@@ -25,3 +25,32 @@ Solution documented; execution and verification pending on the learner's machine
 
 ## Learning outcomes
 Linux package management, Docker permissions, Kubernetes tooling, shell scripting and Git documentation.
+
+## AWS EC2 — Selected lab environment
+
+Recommended configuration (actual instance details not yet verified): Ubuntu 22.04/24.04 LTS, x86_64, 2 vCPU, 4 GB RAM (e.g. t3.medium), 30 GB EBS. Check AWS pricing and credits; this configuration is not necessarily free. Restrict SSH access to the appropriate trusted source.
+
+Connect using the EC2 console or SSH, then run:
+
+```bash
+cat /etc/os-release
+uname -m
+free -h
+df -h /
+sudo apt update
+sudo apt install -y git
+git clone https://github.com/pranavipala1996-eng/devops_portfolio.git
+cd devops_portfolio/A1-foundations/A1.1-lab-setup
+bash install.sh
+sudo systemctl enable --now docker
+```
+
+If the repository is already cloned, use `git pull origin main` instead. Disconnect and reconnect to apply Docker group membership.
+
+```bash
+cd ~/devops_portfolio/A1-foundations/A1.1-lab-setup
+bash verify.sh
+cat setup-check.txt
+```
+
+After successful verification, commit the actual output using authenticated Git, or provide the output for upload. Never commit AWS credentials or SSH private keys. Stop the instance when not in use if appropriate; EBS and other resources may still incur charges.
